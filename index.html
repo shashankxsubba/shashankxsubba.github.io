@@ -12,7 +12,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=micromouse-1"></head>
+<link rel="stylesheet" href="style.css?v=micromouse-1">
+<link rel="stylesheet" href="studies.css"></head>
 <body><div id="progress"></div><button id="motion" aria-pressed="true">Motion on</button>
 <header><a href="#home" class="brand" aria-label="Shashank Subbaraman, home">SS<span>.</span></a><nav><a href="#quantum">Quantum Space</a><a href="#mouse">MicroMouse</a><a href="#work">Projects</a><a href="#skills">Skills</a></nav><a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></header>
 <main id="home">
@@ -150,8 +151,76 @@
 <details><summary>Inside the model</summary>The 80-tooth ring stays fixed, so the ideal reduction is 1 + 80/16 = 6. I used the same 32-tooth planet at all three pins for this visualization. The STEP export had a second sun gear at one pin.</details></div></div>
 </section>
 <section id="work"><small>06 / Projects &amp; research</small><h2>At the bench<span>.</span></h2>
-<div class="filters"><button aria-pressed="true">All</button><button>Robotics</button><button>Mechanisms</button><button>Research</button></div>
+<div class="filters"><button aria-pressed="true">All</button><button>Robotics</button><button>Mechanisms</button><button>Research</button><button>MATLAB</button></div>
 <div id="list"></div>
+<div id="computational" role="region" aria-labelledby="study-title">
+  <small>UGA · ENGR 3140 · MATLAB coursework extensions</small>
+  <div class="study-heading">
+    <h3 id="study-title">Computational engineering<span>.</span></h3>
+    <div class="study-switch" role="group" aria-label="Thermodynamics study">
+      <button type="button" aria-pressed="true" aria-controls="gas-turbine">Gas turbine</button>
+      <button type="button" aria-pressed="false" aria-controls="cloud-base">Cloud formation</button>
+    </div>
+  </div>
+  <div class="experiment" id="gas-turbine">
+    <div class="study-inputs">
+      <h4>Does hotter air save fuel?</h4>
+      <p>A less efficient compressor delivers hotter air. I wanted to know if the heat saved in the combustor could make up for the extra work the compressor needs.</p>
+      <label for="compressor">Compressor efficiency <output id="compressor-value" for="compressor">60%</output></label>
+      <input id="compressor" type="range" min="50" max="100" value="60">
+      <label for="pressure">Pressure ratio <output id="pressure-value" for="pressure">8:1</output></label>
+      <input id="pressure" type="range" min="4" max="10" step="0.5" value="8">
+      <div class="study-actions">
+        <button type="button" class="restore">Reset</button>
+        <a href="https://github.com/shashankxsubba/shashankxsubba.github.io/blob/main/turbineStudy.m" target="_blank" rel="noopener">MATLAB source ↗</a>
+        <a href="turbineStudy.m" download>Download .m ↓</a>
+      </div>
+    </div>
+    <figure>
+      <div class="chart-heading">Cycle thermal efficiency <span>%</span></div>
+      <svg id="cycle-plot" role="img" aria-label="Cycle efficiency at different compressor efficiencies"></svg>
+      <dl aria-live="polite" aria-atomic="true">
+        <div><dt class="trace-one">Fixed 1,500 K</dt><dd id="fixed-temp"></dd></div>
+        <div><dt class="trace-two">Fixed heat input</dt><dd id="fixed-heat"></dd></div>
+        <div><dt>Compressor outlet</dt><dd id="exit-temp"></dd></div>
+      </dl>
+      <figcaption id="cycle-reading"></figcaption>
+    </figure>
+    <details><summary>What the two curves mean</summary>
+      <p>In the first case I hold the turbine inlet at 1,500 K. In the second, I fix the heat added per kilogram at the amount an ideal compressor would require for that same temperature. Both cases start at 20 °C and 100 kPa and use an isentropic turbine.</p>
+      <p>I interpolated air properties from selected rows of Table A-17 and divided net work by heat input. Both curves meet at 100% compressor efficiency. At lower efficiencies, the extra compressor work outweighs the heat savings. The pressure ratio slider extends the original 8:1 case.</p>
+    </details>
+  </div>
+  <div class="experiment" id="cloud-base" hidden>
+    <div class="study-inputs">
+      <h4>How high before a cloud forms?</h4>
+      <p>I followed a parcel of air rising from the ocean in 10 m steps. I varied the starting conditions to see when the air would saturate and how much water would condense as it cooled.</p>
+      <label for="surface-temp">Surface temperature <output id="surface-value" for="surface-temp">300 K</output></label>
+      <input id="surface-temp" type="range" min="285" max="310" value="300">
+      <label for="humidity">Relative humidity <output id="humidity-value" for="humidity">90%</output></label>
+      <input id="humidity" type="range" min="20" max="100" value="90">
+      <div class="study-actions">
+        <button type="button" class="restore">Reset</button>
+        <a href="https://github.com/shashankxsubba/shashankxsubba.github.io/blob/main/parcelStudy.m" target="_blank" rel="noopener">MATLAB source ↗</a>
+        <a href="parcelStudy.m" download>Download .m ↓</a>
+      </div>
+    </div>
+    <figure>
+      <div class="chart-heading">Liquid water concentration <span>g/m³</span></div>
+      <svg id="parcel-plot" role="img" aria-label="Condensed water by altitude up to 15 kilometers"></svg>
+      <dl aria-live="polite" aria-atomic="true">
+        <div><dt class="trace-one">Cloud base</dt><dd id="cloud-height"></dd></div>
+        <div><dt class="trace-two">10 g/m³ threshold</dt><dd id="rain-height"></dd></div>
+        <div><dt>Peak water</dt><dd id="peak-water"></dd></div>
+      </dl>
+      <figcaption id="cloud-reading"></figcaption>
+    </figure>
+    <details><summary>How I estimated cloud base</summary>
+      <p>I used a dry adiabatic temperature profile and an exponential pressure profile up to 15 km. The cloud base is the first step at 100% relative humidity. I used the Clausius–Clapeyron relation to estimate saturation pressure and counted excess vapor as liquid water.</p>
+      <p>The dashed line marks the course’s 10 g/m³ rain threshold. Drier air can form a cloud without ever reaching it. The model ignores heat released during condensation and mixing with surrounding air, so it can overestimate how much water condenses. I extended the original 300 K, 90% humidity case to test different starting conditions.</p>
+    </details>
+  </div>
+</div>
 <div id="sidebuilds"><small>Side builds</small>
 <div class="minis">
 <article><video controls muted playsinline preload="none" poster="assets/launcher.jpg" src="assets/launcher.webm" aria-label="Ping-pong launcher competition footage"></video><div><h3>Ping-pong launcher</h3>Our $41 team build fed balls through a gate into two flywheels. We hit the target on 14 of 22 test shots.</div></article>
@@ -165,4 +234,4 @@
 <details><summary>Fabrication &amp; integration</summary>GD&amp;T, tolerancing, drawings, bills of materials, FDM printing, CNC routing, assembly, soldering and wire routing</details>
 </section>
 <footer><small>Available for Summer 2027 internships</small><h2>Get in touch<span>.</span></h2><a href="mailto:Shashanksubba06@gmail.com">Email ↗</a> &emsp; <a href="https://www.linkedin.com/in/shashanksubba/">LinkedIn ↗</a> &emsp; <a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></footer>
-</main><script src="app.js?v=micromouse-1"></script><script defer src="three.js"></script><script defer src="load-models.js"></script><script defer src="scene.js"></script><script defer src="glove.js"></script><script defer src="bionic.js"></script><script defer src="gear.js"></script><script defer src="motion.js"></script></body></html>
+</main><script src="app.js?v=studies-1"></script><script defer src="studies.js"></script><script defer src="three.js"></script><script defer src="load-models.js"></script><script defer src="scene.js"></script><script defer src="glove.js"></script><script defer src="bionic.js"></script><script defer src="gear.js"></script><script defer src="motion.js"></script></body></html>

@@ -54,6 +54,11 @@ const featured={
  'Assistive navigation glove':'glove'
 }
 function show(filter){
+ $('computational').hidden=!['All','MATLAB'].includes(filter)
+ $('sidebuilds').hidden=filter==='MATLAB'
+ for(const button of document.querySelectorAll('#work .filters button')){
+  button.setAttribute('aria-pressed',button.textContent===filter)
+ }
  $('list').innerHTML=projects.filter(p=>filter==='All'||p[1].includes(filter)).map(([name,tags,role,body,image])=>{
   const id=featured[name]
   if(id)return `<a class="more" href="#${id}">${name==='Robotic hand'?'Bionic hand':name} ↗</a>`
@@ -62,4 +67,4 @@ function show(filter){
 }
 show('All')
 const filters=document.querySelectorAll('#work .filters button')
-filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.textContent)})
+filters.forEach(b=>b.onclick=()=>show(b.textContent))

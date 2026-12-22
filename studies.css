@@ -1,0 +1,66 @@
+#computational{
+  scroll-margin-top:3vh;border-top:1px solid var(--line);padding-top:clamp(28px,3vw,52px);
+  --warm:#ff905e;--cool:#7ad8eb;
+}
+#list:not(:empty)+#computational{margin-top:clamp(28px,4vw,74px)}
+.study-heading,.study-actions,.study-switch,.chart-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.study-heading{justify-content:space-between;margin:10px 0 32px}
+.study-heading h3{font-size:clamp(32px,3.4vw,64px);margin:0;line-height:1.07}
+.study-switch{gap:8px}
+.study-switch button{padding:12px 18px;font-size:14px}
+.experiment{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:5vw;row-gap:22px;align-items:center}
+.experiment h4{font-weight:550;letter-spacing:-.035em;line-height:1.17;font-size:clamp(22px,1.9vw,34px);margin:0}
+.experiment p{margin:12px 0 24px;font-size:clamp(16px,1.16vw,21px);line-height:1.55}
+.experiment label{font-size:clamp(15px,1.1vw,19px);gap:6px;flex-wrap:wrap}
+.experiment output{font:600 1em monospace;white-space:nowrap;color:var(--warm)}
+.experiment input{cursor:pointer;margin:2px 0 10px;min-height:32px}
+.study-actions{margin-top:12px;gap:10px 20px;font-size:14px}
+.study-actions button{padding:9px 16px;font-size:inherit}
+.study-actions a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#697586;padding:6px 0}
+#computational :focus-visible{outline:2px solid var(--cool);outline-offset:4px}
+.experiment figure{background:linear-gradient(150deg,#161d26,#10141b 80%);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,2vw,42px);color:#f5f6f9}
+.chart-heading{font-size:clamp(15px,1.2vw,21px);font-weight:600;letter-spacing:-.015em;gap:6px}
+.chart-heading span{color:#aeb7c5;font-weight:400}
+.experiment svg{display:block;width:100%;height:clamp(195px,15vw,295px);margin:12px 0 22px}
+.experiment svg text{fill:#bfc9d7;font:12px Arial,sans-serif}
+.experiment dl{margin:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid #37404e;padding-top:16px;font-variant-numeric:tabular-nums}
+.experiment dt{color:#cbd3df;font-size:clamp(13px,1vw,18px);line-height:1.35}
+.experiment dd{margin:5px 0 0;font-size:clamp(19px,1.58vw,30px);letter-spacing:-.03em;font-weight:550;line-height:1.2}
+.experiment .trace-one+dd{color:var(--warm)}
+.experiment .trace-two+dd{color:var(--cool)}
+.experiment .trace-one:before,.experiment .trace-two:before{content:'';display:inline-block;width:1.1em;border-top:2px solid var(--warm);vertical-align:middle;margin-right:6px}
+.experiment .trace-two:before{border-top:2px dashed var(--cool)}
+.experiment details{grid-column:1/-1;padding:16px 0 0}
+.experiment summary{font-size:clamp(17px,1.25vw,22px);letter-spacing:-.015em;display:flex;justify-content:space-between;gap:18px}
+.experiment details p{max-width:84ch;margin:0 0 12px}
+@media(max-width:1000px){
+ .experiment{column-gap:3.5vw}
+ .experiment dl{display:grid;grid-template-columns:1fr 1fr}
+ .experiment dl div:last-child{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+ .experiment dl div:last-child dd{font-size:16px}
+ .study-actions{gap:8px 12px}
+}
+@media(max-width:790px){
+ .experiment{grid-template-columns:minmax(0,1fr);gap:20px}
+ .study-heading{gap:18px;margin-bottom:22px}
+ .study-heading h3{font-size:clamp(26px,7vw,34px)}
+ .study-switch button{padding:11px 16px;font-size:14px}
+ .experiment figure{padding:16px}
+ .experiment svg{margin:10px 0 16px}
+ .study-actions{font-size:13px;margin-top:4px}
+ .experiment p{margin-bottom:18px}
+ .experiment input{margin-bottom:4px}
+ .experiment dl{gap:8px}
+ .experiment dt{font-size:12px}
+ .experiment dd{font-size:18px}
+}
+@media(max-width:380px){
+ .study-switch button{font-size:13px;padding:11px 13px}
+ .experiment figure{padding:12px}
+ .experiment dl div:last-child{gap:6px}
+ .study-actions{font-size:12px;gap:8px}
+ .study-actions button{padding:9px 12px}
+ .experiment .trace-one:before,.experiment .trace-two:before{width:10px;margin-right:4px}
+}
+.experiment figcaption{font:clamp(14px,1vw,18px)/1.5 Arial,sans-serif;text-transform:none;letter-spacing:0;color:#c3ccd7;margin-top:14px;max-width:72ch}
+@media(max-width:790px){.experiment figcaption{font-size:13px}.experiment svg{height:190px}}
